@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #04060e;
+  --bg-panel: rgba(10, 16, 32, 0.72);
+  --border-hud: rgba(56, 189, 248, 0.16);
+  --cyber-cyan: #00f0ff;
+  --cyber-emerald: #00ff9d;
+  --cyber-violet: #8b5cf6;
+  --cyber-crimson: #ff3366;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: #e2e8f0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Futuristic Cyber Grid & Aurora Background */
+.cyber-bg {
+  background-color: #04060e;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(0, 240, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 5%, rgba(139, 92, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(0, 255, 157, 0.08), transparent 60%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Glassmorphic HUD Panels */
+.hud-panel {
+  background: linear-gradient(145deg, rgba(13, 20, 38, 0.84), rgba(6, 10, 22, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow:
+    0 12px 40px -12px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.hud-panel-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hud-panel-hover:hover {
+  border-color: rgba(0, 240, 255, 0.42);
+  box-shadow:
+    0 16px 48px -12px rgba(0, 240, 255, 0.16),
+    inset 0 1px 0 0 rgba(0, 240, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Corner Reticle Accents */
+.hud-reticle {
+  position: relative;
+}
+
+.hud-reticle::before,
+.hud-reticle::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: rgba(0, 240, 255, 0.55);
+  border-style: solid;
+}
+
+.hud-reticle::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
+}
+
+.hud-reticle::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
+}
+
+/* Neon Text & Glows */
+.glow-cyan {
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+}
+
+.glow-emerald {
+  text-shadow: 0 0 18px rgba(0, 255, 157, 0.45);
+}
+
+.glow-crimson {
+  text-shadow: 0 0 18px rgba(255, 51, 102, 0.45);
+}
+
+/* Tabular Numbers for financial telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(4, 6, 14, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
